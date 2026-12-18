@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:quiz_app/start_interface.dart';
 import 'package:quiz_app/questions_interface.dart';
+import 'package:quiz_app/data/questions.dart';
 
 class Quiz extends StatefulWidget {
   Quiz({super.key});
@@ -12,6 +13,7 @@ class Quiz extends StatefulWidget {
 }
 
 class _QuizState extends State<Quiz> {
+  List<String> selectedAnswers = [];
   var activeScreen = 'start-screen';
 
   void switchScreen() {
@@ -21,12 +23,24 @@ class _QuizState extends State<Quiz> {
     });
   }
 
+  // Function to handle the answer selection and move to the next question
+  void chooseAnswer(String answer) {
+    selectedAnswers.add(answer);
+
+    if (selectedAnswers.length == questions.length) {
+      setState(() {
+        selectedAnswers = [];
+        activeScreen = 'start-screen';
+      });
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     Widget currentScreen = StartInterface(switchScreen);
 
     if (activeScreen == 'questions-screen') {
-      currentScreen = QuestionsInterface();
+      currentScreen = QuestionsInterface(onSelectAnswer: chooseAnswer);
     }
 
     return MaterialApp(
